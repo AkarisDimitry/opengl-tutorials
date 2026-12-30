@@ -1,3 +1,4 @@
+#include "../common/tutorial_runtime.hpp"
 #include<iostream>
 #include<glad/glad.h>
 #include<GLFW/glfw3.h>
@@ -22,7 +23,8 @@ const char* fragmentShaderSource = "#version 330 core\n"
 int main()
 {
 	// Initialize GLFW
-	glfwInit();
+	if (!tutorial::initialize())
+		return EXIT_FAILURE;
 
 	// Tell GLFW what version of OpenGL we are using 
 	// In this case we are using OpenGL 3.3
@@ -45,7 +47,8 @@ int main()
 	glfwMakeContextCurrent(window);
 
 	//Load GLAD so it configures OpenGL
-	gladLoadGL();
+	if (!tutorial::load_gl(window))
+		return EXIT_FAILURE;
 	// Specify the viewport of OpenGL in the Window
 	// In this case the viewport goes from x = 0, y = 0, to x = 800, y = 800
 	glViewport(0, 0, 800, 800);
@@ -136,7 +139,7 @@ int main()
 
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window))
+	while (tutorial::running(window))
 	{
 		// Specify the color of the background
 		glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
@@ -149,7 +152,7 @@ int main()
 		// Draw primitives, number of indices, datatype of indices, index of indices
 		glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, 0);
 		// Swap the back buffer with the front buffer
-		glfwSwapBuffers(window);
+		tutorial::present(window);
 		// Take care of all GLFW events
 		glfwPollEvents();
 	}

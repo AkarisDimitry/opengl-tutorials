@@ -1,3 +1,4 @@
+#include "../common/tutorial_runtime.hpp"
 #include<iostream>
 #include<glad/glad.h>
 #include<GLFW/glfw3.h>
@@ -5,7 +6,8 @@
 int main()
 {
 	// Initialize GLFW
-	glfwInit();
+	if (!tutorial::initialize())
+		return EXIT_FAILURE;
 
 
 
@@ -34,7 +36,8 @@ int main()
 
 
 	//Load GLAD so it configures OpenGL
-	gladLoadGL();
+	if (!tutorial::load_gl(window))
+		return EXIT_FAILURE;
 	// Specify the viewport of OpenGL in the Window
 	// In this case the viewport goes from x = 0, y = 0, to x = 800, y = 800
 	glViewport(0, 0, 800, 800);
@@ -46,12 +49,12 @@ int main()
 	// Clean the back buffer and assign the new color to it
 	glClear(GL_COLOR_BUFFER_BIT);
 	// Swap the back buffer with the front buffer
-	glfwSwapBuffers(window);
+	tutorial::present(window);
 
 
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window))
+	while (tutorial::running(window))
 	{
 		// Take care of all GLFW events
 		glfwPollEvents();

@@ -1,3 +1,5 @@
+#include <cstring>
+#include <stdexcept>
 #include"shaderClass.h"
 
 // Reads a text file and outputs a string with everything in the text file
@@ -14,7 +16,7 @@ std::string get_file_contents(const char* filename)
 		in.close();
 		return(contents);
 	}
-	throw(errno);
+	throw std::runtime_error(std::string("Could not read shader file: ") + filename);
 }
 
 // Constructor that build the Shader Program from 2 different shaders
@@ -94,13 +96,14 @@ void Shader::compileErrors(unsigned int shader, const char* type)
 	GLint hasCompiled;
 	// Character array to store error message in
 	char infoLog[1024];
-	if (type != "PROGRAM")
+	if (std::strcmp(type, "PROGRAM") != 0)
 	{
 		glGetShaderiv(shader, GL_COMPILE_STATUS, &hasCompiled);
 		if (hasCompiled == GL_FALSE)
 		{
 			glGetShaderInfoLog(shader, 1024, NULL, infoLog);
 			std::cout << "SHADER_COMPILATION_ERROR for:" << type << "\n" << infoLog << std::endl;
+			throw std::runtime_error("Shader compilation failed");
 		}
 	}
 	else
@@ -110,6 +113,7 @@ void Shader::compileErrors(unsigned int shader, const char* type)
 		{
 			glGetProgramInfoLog(shader, 1024, NULL, infoLog);
 			std::cout << "SHADER_LINKING_ERROR for:" << type << "\n" << infoLog << std::endl;
+			throw std::runtime_error("Shader linking failed");
 		}
 	}
 }

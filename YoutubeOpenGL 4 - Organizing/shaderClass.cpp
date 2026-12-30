@@ -1,3 +1,5 @@
+#include <cstring>
+#include <stdexcept>
 #include"shaderClass.h"
 
 // Reads a text file and outputs a string with everything in the text file
@@ -14,7 +16,7 @@ std::string get_file_contents(const char* filename)
 		in.close();
 		return(contents);
 	}
-	throw(errno);
+	throw std::runtime_error(std::string("Could not read shader file: ") + filename);
 }
 
 // Constructor that build the Shader Program from 2 different shaders

@@ -1,3 +1,4 @@
+#include "../common/tutorial_runtime.hpp"
 //------- Ignore this ----------
 #include<filesystem>
 namespace fs = std::filesystem;
@@ -47,7 +48,8 @@ std::vector<GLuint> indices =
 int main()
 {
 	// Initialize GLFW
-	glfwInit();
+	if (!tutorial::initialize())
+		return EXIT_FAILURE;
 
 	// Tell GLFW what version of OpenGL we are using 
 	// In this case we are using OpenGL 3.3
@@ -72,7 +74,8 @@ int main()
 	glfwMakeContextCurrent(window);
 
 	//Load GLAD so it configures OpenGL
-	gladLoadGL();
+	if (!tutorial::load_gl(window))
+		return EXIT_FAILURE;
 	// Specify the viewport of OpenGL in the Window
 	// In this case the viewport goes from x = 0, y = 0, to x = 800, y = 800
 	glViewport(0, 0, width, height);
@@ -204,7 +207,7 @@ int main()
 
 
 	// Paths to textures
-	std::string parentDir = (fs::current_path().fs::path::parent_path()).string();
+	std::string parentDir = (fs::current_path().parent_path()).string();
 	std::string diffusePath = "/Resources/YoutubeOpenGL 27 - Normal Maps/textures/diffuse.png";
 	std::string normalPath = "/Resources/YoutubeOpenGL 27 - Normal Maps/textures/normal.png";
 	std::string displacementPath = "/Resources/YoutubeOpenGL 28 - Parallax Occlusion Mapping/textures/displacement.png";
@@ -223,7 +226,7 @@ int main()
 
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window))
+	while (tutorial::running(window))
 	{
 		// Updates counter and times
 		crntTime = glfwGetTime();
@@ -289,7 +292,7 @@ int main()
 
 
 		// Swap the back buffer with the front buffer
-		glfwSwapBuffers(window);
+		tutorial::present(window);
 		// Take care of all GLFW events
 		glfwPollEvents();
 	}

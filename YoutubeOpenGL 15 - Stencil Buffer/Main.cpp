@@ -1,3 +1,4 @@
+#include "../common/tutorial_runtime.hpp"
 //------- Ignore this ----------
 #include<filesystem>
 namespace fs = std::filesystem;
@@ -13,7 +14,8 @@ const unsigned int height = 800;
 int main()
 {
 	// Initialize GLFW
-	glfwInit();
+	if (!tutorial::initialize())
+		return EXIT_FAILURE;
 
 	// Tell GLFW what version of OpenGL we are using 
 	// In this case we are using OpenGL 3.3
@@ -36,7 +38,8 @@ int main()
 	glfwMakeContextCurrent(window);
 
 	//Load GLAD so it configures OpenGL
-	gladLoadGL();
+	if (!tutorial::load_gl(window))
+		return EXIT_FAILURE;
 	// Specify the viewport of OpenGL in the Window
 	// In this case the viewport goes from x = 0, y = 0, to x = 800, y = 800
 	glViewport(0, 0, width, height);
@@ -81,7 +84,7 @@ int main()
 	* folder and then give a relative path from this folder to whatever resource you want to get to.
 	* Also note that this requires C++17, so go to Project Properties, C/C++, Language, and select C++17
 	*/
-	std::string parentDir = (fs::current_path().fs::path::parent_path()).string();
+	std::string parentDir = (fs::current_path().parent_path()).string();
 	std::string modelPath = "/Resources/YoutubeOpenGL 15 - Stencil Buffer/models/crow/scene.gltf";
 	std::string outlinePath = "/Resources/YoutubeOpenGL 15 - Stencil Buffer/models/crow-outline/scene.gltf";
 	
@@ -90,7 +93,7 @@ int main()
 	Model outline((parentDir + outlinePath).c_str());
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window))
+	while (tutorial::running(window))
 	{
 		// Specify the color of the background
 		glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
@@ -143,7 +146,7 @@ int main()
 
 
 		// Swap the back buffer with the front buffer
-		glfwSwapBuffers(window);
+		tutorial::present(window);
 		// Take care of all GLFW events
 		glfwPollEvents();
 	}

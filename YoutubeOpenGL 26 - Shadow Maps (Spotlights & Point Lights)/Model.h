@@ -54,8 +54,8 @@ private:
 	);
 
 	// Helps with the assembly from above by grouping floats
-	std::vector<glm::vec2> groupFloatsVec2(std::vector<float> floatVec);
-	std::vector<glm::vec3> groupFloatsVec3(std::vector<float> floatVec);
-	std::vector<glm::vec4> groupFloatsVec4(std::vector<float> floatVec);
+	std::vector<glm::vec2> groupFloatsVec2(const std::vector<float>& floatVec);
+	std::vector<glm::vec3> groupFloatsVec3(const std::vector<float>& floatVec);
+	std::vector<glm::vec4> groupFloatsVec4(const std::vector<float>& floatVec);
 };
 #endif

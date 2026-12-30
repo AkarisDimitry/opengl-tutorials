@@ -1,3 +1,4 @@
+#include "../../common/tutorial_runtime.hpp"
 #include<iostream>
 
 #include"stb/stb_image.h"
@@ -70,7 +71,8 @@ void main()
 
 int main()
 {
-	glfwInit();
+	if (!tutorial::initialize())
+		return EXIT_FAILURE;
 
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, OPENGL_MAJOR_VERSION);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, OPENGL_MINOR_VERSION);
@@ -82,14 +84,13 @@ int main()
 	{
 		std::cout << "Failed to create the GLFW window\n";
 		glfwTerminate();
+		return EXIT_FAILURE;
 	}
 	glfwMakeContextCurrent(window);
 	glfwSwapInterval(vSync);
 
-	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
-	{
-		std::cout << "Failed to initialize OpenGL context" << std::endl;
-	}
+	if (!tutorial::load_gl(window))
+		return EXIT_FAILURE;
 	glViewport(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 
 
@@ -192,7 +193,7 @@ int main()
 	glDeleteShader(framebufferFragmentShader);
 
 
-	while (!glfwWindowShouldClose(window))
+	while (tutorial::running(window))
 	{
 		glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 		glClearColor(19.0f / 255.0f, 34.0f / 255.0f, 44.0f / 255.0f, 1.0f);
@@ -214,7 +215,7 @@ int main()
 		glBindVertexArray(VAO); // NO framebuffer VAO because I simply double the size of the rectangle to cover the whole screen
 		glDrawElements(GL_TRIANGLES, sizeof(indices) / sizeof(indices[0]), GL_UNSIGNED_INT, 0);
 
-		glfwSwapBuffers(window);
+		tutorial::present(window);
 		glfwPollEvents();
 	}
 
