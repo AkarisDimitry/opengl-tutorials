@@ -15,7 +15,7 @@ const unsigned int height = 800;
 unsigned int samples = 8;
 
 // Controls the gamma function
-float gamma = 2.2f;
+constexpr float displayGamma = 2.2f;
 
 
 float rectangleVertices[] =
@@ -83,7 +83,7 @@ int main()
 	glUniform3f(glGetUniformLocation(shaderProgram.ID, "lightPos"), lightPos.x, lightPos.y, lightPos.z);
 	framebufferProgram.Activate();
 	glUniform1i(glGetUniformLocation(framebufferProgram.ID, "screenTexture"), 0);
-	glUniform1f(glGetUniformLocation(framebufferProgram.ID, "gamma"), gamma);
+	glUniform1f(glGetUniformLocation(framebufferProgram.ID, "gamma"), displayGamma);
 
 
 	
@@ -223,7 +223,7 @@ int main()
 		// Bind the custom framebuffer
 		glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 		// Specify the color of the background
-		glClearColor(std::pow(0.07f, gamma), std::pow(0.13f, gamma), std::pow(0.17f, gamma), 1.0f);
+		glClearColor(std::pow(0.07f, displayGamma), std::pow(0.13f, displayGamma), std::pow(0.17f, displayGamma), 1.0f);
 		// Clean the back buffer and depth buffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		// Enable depth testing since it's disabled when drawing the framebuffer rectangle

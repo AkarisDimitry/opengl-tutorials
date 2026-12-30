@@ -14,7 +14,7 @@ const unsigned int height = 800;
 unsigned int samples = 8;
 
 // Controls the gamma function
-float gamma = 2.2f;
+constexpr float displayGamma = 2.2f;
 
 
 float rectangleVertices[] =
@@ -99,7 +99,7 @@ int main()
 	framebufferProgram.Activate();
 	glUniform1i(glGetUniformLocation(framebufferProgram.ID, "screenTexture"), 0);
 	glUniform1i(glGetUniformLocation(framebufferProgram.ID, "bloomTexture"), 1);
-	glUniform1f(glGetUniformLocation(framebufferProgram.ID, "gamma"), gamma);
+	glUniform1f(glGetUniformLocation(framebufferProgram.ID, "gamma"), displayGamma);
 	blurProgram.Activate();
 	glUniform1i(glGetUniformLocation(blurProgram.ID, "screenTexture"), 0);
 
