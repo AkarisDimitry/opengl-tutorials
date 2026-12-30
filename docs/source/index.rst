@@ -3,6 +3,8 @@ OpenGL Tutorials
 
 Cross-platform builds of the Victor Gordan OpenGL lessons, with a reusable rendering runtime, glTF accessor validation and an original instancing demonstration.
 
+Fork maintained by Juan Manuel Lombardi. Original lessons by Victor Gordan.
+
 .. image:: ../../examples/results/instancing.png
    :alt: Actual OpenGL procedural torus framebuffer with pastel facets
    :width: 100%

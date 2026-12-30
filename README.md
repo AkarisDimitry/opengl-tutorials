@@ -2,6 +2,8 @@
 
 Cross-platform C++17 builds of the [Victor Gordan OpenGL tutorial collection](https://github.com/VictorGordan/opengl-tutorials), with a shared runtime, validated glTF accessors, automated rendering checks and an original GPU-instancing example.
 
+Fork maintained by Juan Manuel Lombardi.
+
 [Documentation and gallery](https://akarisdimitry.github.io/opengl-tutorials/) · [Original video lessons](https://www.youtube.com/playlist?list=PLPaoO-vpZnumdcb4tZc4x5Q-v7CkrQ6M-)
 
 ![Procedural pastel torus rendered with OpenGL](examples/results/instancing.gif)
