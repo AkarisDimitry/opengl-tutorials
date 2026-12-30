@@ -1,3 +1,4 @@
+#include <cmath>
 #include "../common/tutorial_runtime.hpp"
 //------- Ignore this ----------
 #include<filesystem>
@@ -238,7 +239,7 @@ int main()
 		// Generates x and y for the function x^2 + y^2 = radius^2 which is a circle
 		float x = randf();
 		float finalRadius = radius + randf() * radiusDeviation;
-		float y = ((rand() % 2) * 2 - 1) * sqrt(1.0f - x * x);
+		float y = ((rand() % 2) * 2 - 1) * std::sqrt(1.0f - x * x);
 
 		// Makes the random distribution more even
 		if (randf() > 0.5f)

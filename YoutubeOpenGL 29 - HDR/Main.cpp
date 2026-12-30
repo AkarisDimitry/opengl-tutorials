@@ -1,3 +1,4 @@
+#include <cmath>
 #include "../common/tutorial_runtime.hpp"
 //------- Ignore this ----------
 #include<filesystem>
@@ -253,7 +254,7 @@ int main()
 		// Bind the custom framebuffer
 		glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 		// Specify the color of the background
-		glClearColor(pow(0.07f, gamma), pow(0.13f, gamma), pow(0.17f, gamma), 1.0f);
+		glClearColor(std::pow(0.07f, gamma), std::pow(0.13f, gamma), std::pow(0.17f, gamma), 1.0f);
 		// Clean the back buffer and depth buffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		// Enable depth testing since it's disabled when drawing the framebuffer rectangle
